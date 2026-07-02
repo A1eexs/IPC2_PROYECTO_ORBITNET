@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = L["Avl_Title"].Value;
+    string asciiTree = ViewBag.AvlAscii as string ?? string.Empty;
+    bool hasData = !string.IsNullOrWhiteSpace(asciiTree);
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="card shadow border-0 rounded-4 orbit-view-frame">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        @L["Avl_CardTitle"]
+                    </h2>
+                    <p class="orbit-view-lead mb-0">
+                        @L["Avl_Subtitle"]
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <span class="orbit-view-badge">
+                        <i class="bi bi-code-square"></i>
+                        @L["Avl_HeaderChip"]
+                    </span>
+                </div>
+            </div>
+
+            <div class="orbit-view-panel">
+                <div class="orbit-view-panel-head">
+                    <div class="orbit-view-panel-copy">
+                        <div class="orbit-view-panel-icon">
+                            <i class="bi bi-terminal"></i>
+                        </div>
+                        <div class="orbit-view-panel-text">
+                            <h3 class="h5 fw-bold">@L["Avl_AsciiTitle"]</h3>
+                            <p>@L["Avl_TableDesc"]</p>
+                        </div>
+                    </div>
+
+                    <span class="orbit-view-chip">
+                        <i class="bi bi-braces"></i>
+                        ASCII
+                    </span>
+                </div>
+
+                <div class="orbit-view-panel-body">
+                    <div class="orbit-code-surface">
+                        <div class="orbit-code-head">
+                            <span>@L["Avl_AsciiTitle"]</span>
+                            <small>@L["Avl_HeaderChip"]</small>
+                        </div>
+
+                        @if (!hasData)
+                        {
+                            <div class="orbit-code-empty">
+                                <i class="bi bi-diagram-3 fs-1 d-block mb-3"></i>
+                                <div class="fw-semibold mb-2">@L["Avl_NoData"]</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <pre class="orbit-code-block overflow-auto">@asciiTree</pre>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

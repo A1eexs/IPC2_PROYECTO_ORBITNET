@@ -1,0 +1,22 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = L["Error_Title"].Value;
+}
+
+<h1 class="text-danger">@L["Error_Header"]</h1>
+<h2 class="text-danger">@L["Error_Subheader"]</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@L["Error_RequestId"]</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@L["Error_DevMode"]</h3>
+<p>
+    @L["Error_DevBody1"]
+</p>
+<p>
+    @L["Error_DevBody2"]
+</p>

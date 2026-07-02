@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = L["Home_Title"].Value;
+}
+
+@using OrbitNet_NetCore.Structures.LogAudit
+@inject OrbitNet_NetCore.Data.OrbitNetMemoryStore memoryStore
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow">
+                <div class="card-header orbit-header">
+                    <h3 class="mb-0">@L["Home_CardTitle"]</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">@L["Home_FileLabel"]</label>
+                            <div class="input-group">
+                                <label class="input-group-text btn-orbit" for="xmlFile" style="cursor:pointer">
+                                    @L["Home_SelectFile"]
+                                </label>
+                                <input type="file" name="xmlFile" accept=".xml" id="xmlFile"
+                                       class="d-none" onchange="mostrarNombre(this)" />
+                                <span class="form-control text-muted" id="fileName">
+                                    @L["Home_NoFile"]
+                                </span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-orbit">@L["Home_LoadBtn"]</button>
+                    </form>
+                </div>
+            </div>
+
+            <section class="container mt-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header orbit-header text-white d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">@L["Home_AuditTitle"]</h4>
+                        <form asp-controller="Home" asp-action="ClearLogs" method="post">
+                            <button type="submit" class="btn btn-orbit btn-sm">@L["Home_ClearBtn"]</button>
+                        </form>
+                    </div>
+                    <div class="card-body">
+                        <form asp-controller="Home" asp-action="Index" method="get" class="row g-2 mb-3">
+                            <div class="col-md-10">
+                                <input type="text" name="logSearch" value="@Context.Request.Query["logSearch"]"
+                                       class="form-control"
+                                       placeholder="@L["Home_SearchPlaceholder"]" />
+                            </div>
+                            <div class="col-md-2 d-grid">
+                                <button type="submit" class="btn btn-orbit">@L["Home_SearchBtn"]</button>
+                            </div>
+                        </form>
+
+                        @{
+                            string searchPattern = Context.Request.Query["logSearch"].ToString();
+                            LogNode? current = string.IsNullOrWhiteSpace(searchPattern)
+                                ? memoryStore.LogAudit.GetHead()
+                                : memoryStore.LogAudit.SearchLogRegex(searchPattern);
+                        }
+
+                        @if (current == null)
+                        {
+                            <div class="alert alert-secondary text-center">
+                                @L["Home_NoEvents"]
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead class="table-dark text-center">
+                                        <tr>
+                                            <th>@L["Home_ColNum"]</th>
+                                            <th>@L["Home_ColDate"]</th>
+                                            <th>@L["Home_ColTime"]</th>
+                                            <th>@L["Home_ColSeverity"]</th>
+                                            <th>@L["Home_ColMessage"]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            int index = 1;
+                                            while (current != null)
+                                            {
+                                                string rowClass = current.Severity.ToUpper() switch
+                                                {
+                                                    "INFO" => "table-success",
+                                                    "ALERT" => "table-warning",
+                                                    "ERROR" => "table-danger",
+                                                    _ => "table-secondary"
+                                                };
+                                                string badgeClass = current.Severity.ToUpper() switch
+                                                {
+                                                    "INFO" => "bg-success",
+                                                    "ALERT" => "bg-warning text-dark",
+                                                    "ERROR" => "bg-danger",
+                                                    _ => "bg-secondary"
+                                                };
+                                                <tr class="@rowClass">
+                                                    <td class="text-center fw-bold">@index</td>
+                                                    <td class="text-center">@current.Timestamp.ToString("dd/MM/yyyy")</td>
+                                                    <td class="text-center">@current.Timestamp.ToString("HH:mm:ss")</td>
+                                                    <td class="text-center">
+                                                        <span class="badge @badgeClass">@current.Severity</span>
+                                                    </td>
+                                                    <td>@current.Message</td>
+                                                </tr>
+                                                current = current.Next;
+                                                index++;
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-info mt-3">@ViewBag.Message</div>
+    }
+
+</div>
+
+<script>
+    function mostrarNombre(input) {
+        const nombre = input.files.length > 0
+            ? input.files[0].name
+            : '@L["Home_NoFile"]';
+        document.getElementById('fileName').textContent = nombre;
+    }
+</script>

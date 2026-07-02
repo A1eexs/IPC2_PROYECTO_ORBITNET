@@ -1,0 +1,250 @@
+@model OrbitNet_NetCore.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = L["Rep_Title"].Value;
+
+    string selectedTitle = string.IsNullOrEmpty(Model.Title)
+        ? L["Rep_NoneSelected"].Value
+        : Model.Title;
+}
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        @L["Rep_Title"]
+                    </h2>
+                    <p class="text-muted mb-0">
+                        @L["Rep_Subtitle"]
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <span class="badge bg-success fs-6 mb-2">
+                        @L["Rep_HeaderBadge"]
+                    </span>
+
+                    <div class="small text-muted">
+                        @L["Rep_Current"]
+                        <span class="fw-semibold text-dark">
+                            @selectedTitle
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-12 col-md-4">
+                    <div class="report-card h-100">
+                        <div class="report-icon bg-primary-subtle text-primary">
+                            <i class="bi bi-memory"></i>
+                        </div>
+
+                        <h5 class="fw-bold mt-3 mb-2">
+                            @L["Rep_Memory"]
+                        </h5>
+
+                        <p class="text-muted small mb-4">
+                            @L["Rep_MemoryDesc"]
+                        </p>
+
+                        <form asp-controller="Reports" asp-action="MemoryLayout" method="post">
+
+                            <button type="submit" class="btn btn-outline-orbit w-100">
+                                @L["Rep_Generate"]
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="report-card h-100">
+                        <div class="report-icon bg-warning-subtle text-warning">
+                            <i class="bi bi-diagram-2"></i>
+                        </div>
+
+                        <h5 class="fw-bold mt-3 mb-2">
+                            @L["Rep_Route"]
+                        </h5>
+
+                        <p class="text-muted small mb-4">
+                            @L["Rep_RouteDesc"]
+                        </p>
+
+                        <form asp-controller="Reports" asp-action="BufferReport" method="post">
+
+                            <button type="submit" class="btn btn-outline-orbit w-100">
+                                @L["Rep_Generate"]
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="report-card h-100">
+                        <div class="report-icon bg-secondary-subtle text-secondary">
+                            <i class="bi bi-grid-3x3-gap"></i>
+                        </div>
+
+                        <h5 class="fw-bold mt-3 mb-2">
+                            @L["Rep_Buffer"]
+                        </h5>
+
+                        <p class="text-muted small mb-4">
+                            @L["Rep_BufferDesc"]
+                        </p>
+
+                        <form asp-controller="Reports" asp-action="BufferStatusReport" method="post">
+
+                            <button type="submit" class="btn btn-outline-orbit w-100">
+                                @L["Rep_Generate"]
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-header orbit-header py-3">
+                    @if (!string.IsNullOrEmpty(Model.Title))
+                    {
+                        <h4 class="fw-bold mb-1">
+                            @Model.Title
+                        </h4>
+
+                        <p class="mb-0">
+                            @Html.Raw(Model.Description)
+                        </p>
+                    }
+                    else
+                    {
+                        <h4 class="fw-bold mb-1">
+                            @L["Rep_Area"]
+                        </h4>
+
+                        <p class="text-muted mb-0">
+                            @L["Rep_AreaDesc"]
+                        </p>
+                    }
+                </div>
+
+                <div class="card-body">
+                    <div class="report-container">
+
+                        @if (!string.IsNullOrEmpty(Model.Svg))
+                        {
+                            @Html.Raw(Model.Svg)
+                        }
+                        else
+                        {
+                            <div class="empty-report">
+
+                                @if (!string.IsNullOrEmpty(Model.Title))
+                                {
+                                    <div class="empty-icon mb-3">
+                                        <i class="bi bi-file-earmark-bar-graph"></i>
+                                    </div>
+
+                                    <h4 class="fw-bold">
+                                        @L["Rep_None"]
+                                    </h4>
+
+                                    <p class="">
+                                        @Html.Raw(Model.Description)
+                                    </p>
+
+                                    <div class="alert alert-info mt-4 mb-0">
+                                        @L["Rep_NoSvg"]
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="empty-icon mb-3">
+                                        <i class="bi bi-bezier2"></i>
+                                    </div>
+
+                                    <h4 class="fw-bold">
+                                        @L["Rep_None"]
+                                    </h4>
+
+                                    <p class="text-muted">
+                                        @L["Rep_NoneDesc"]
+                                    </p>
+                                }
+
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .report-card {
+        border: 1px solid #dee2e6;
+        border-radius: 18px;
+        padding: 24px;
+        background: #ffffff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .report-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border-color: #adb5bd;
+    }
+
+    .report-card-disabled {
+        opacity: 0.75;
+    }
+
+    .report-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+    }
+
+    .report-container {
+        overflow: auto;
+        max-height: 720px;
+        border: 1px solid #ddd;
+    }
+
+    .report-container svg {
+        width: 1500px;
+        height: auto;
+    }
+
+    .empty-report {
+        width: 100%;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .empty-icon {
+        font-size: 64px;
+        color: #adb5bd;
+    }
+</style>

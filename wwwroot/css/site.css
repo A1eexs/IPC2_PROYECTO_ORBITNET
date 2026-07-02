@@ -1,0 +1,801 @@
+/* ==========================================================
+   PALETA DE COLORES ORBITNET
+========================================================== */
+
+:root {
+  --orbit-dark: #222831;
+  --orbit-gray: #393e46;
+  --orbit-teal: #00adb5;
+  --orbit-light: #eeeeee;
+
+  --text-dark: #222831;
+  --text-light: #ffffff;
+}
+
+/* ==========================================================
+   CONFIGURACIÓN GENERAL
+========================================================== */
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background: var(--orbit-light);
+  color: var(--text-dark);
+  margin-bottom: 60px;
+}
+
+/* ==========================================================
+   EFECTO FOCUS PARA INPUTS Y BOTONES
+========================================================== */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow:
+    0 0 0 0.1rem white,
+    0 0 0 0.25rem rgba(0, 173, 181, 0.35);
+}
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+.orbit-navbar {
+  background:
+    linear-gradient(135deg, rgba(20, 27, 35, 0.96), rgba(33, 42, 52, 0.94)),
+    radial-gradient(circle at top left, rgba(0, 173, 181, 0.18), transparent 40%);
+}
+
+.orbit-navbar-shell {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(10px);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.orbit-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.orbit-brand:hover {
+  color: var(--text-light);
+}
+
+.orbit-brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 173, 181, 0.95), rgba(75, 192, 201, 0.85));
+  color: white;
+  font-size: 1.25rem;
+  box-shadow: 0 10px 24px rgba(0, 173, 181, 0.26);
+}
+
+.orbit-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.orbit-brand-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.orbit-brand-subtitle {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.orbit-navbar .nav-link {
+  color: var(--text-light) !important;
+  transition: 0.2s;
+}
+
+.orbit-nav-links {
+  gap: 0.35rem;
+  margin-left: 1.2rem;
+}
+
+.orbit-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem !important;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 600;
+}
+
+.orbit-nav-link:hover,
+.orbit-nav-link:focus {
+  color: #ffffff !important;
+  background: rgba(0, 173, 181, 0.18);
+}
+
+.orbit-nav-link i {
+  font-size: 0.95rem;
+  color: rgba(0, 173, 181, 0.95);
+}
+
+.orbit-language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.95rem !important;
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.orbit-language-toggle:hover,
+.orbit-language-toggle:focus {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
+.orbit-language-menu {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 0.45rem;
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.18);
+}
+
+.orbit-language-menu .dropdown-item {
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.orbit-language-menu .dropdown-item:hover {
+  background: rgba(0, 173, 181, 0.12);
+}
+
+.orbit-navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+}
+
+@media (max-width: 991.98px) {
+  .orbit-nav-links {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+
+  .orbit-language-toggle {
+    margin-top: 0.85rem;
+  }
+}
+
+/* ==========================================================
+   TARJETAS (CARDS)
+========================================================== */
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(34, 40, 49, 0.15);
+}
+
+.card-header.orbit-header {
+  background: var(--orbit-dark);
+  color: var(--text-light);
+  font-weight: bold;
+}
+
+/* ==========================================================
+   BOTONES
+========================================================== */
+
+.btn-orbit {
+  background: var(--orbit-teal);
+  color: white;
+  border: none;
+}
+
+.btn-orbit:hover {
+  background: #0097a1;
+  color: white;
+}
+
+.btn-danger {
+  border: none;
+}
+
+/* ==========================================================
+   BOTÓN OUTLINE ORBIT
+========================================================== */
+
+.btn-outline-orbit {
+  color: var(--orbit-gray);
+  border: 1px solid var(--orbit-gray);
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-orbit:hover {
+  color: white;
+  background: var(--orbit-teal);
+  border-color: var(--orbit-teal);
+}
+
+.btn-outline-orbit.active,
+.btn-check:checked + .btn-outline-orbit {
+  color: white;
+  background: var(--orbit-dark);
+  border-color: var(--orbit-dark);
+}
+
+/* ==========================================================
+   TABLAS
+========================================================== */
+
+.table-dark {
+  --bs-table-bg: var(--orbit-dark);
+}
+
+.table tbody tr:hover {
+  background: rgba(0, 173, 181, 0.08);
+}
+
+/* ==========================================================
+   BADGES
+========================================================== */
+
+.badge-info {
+  background: var(--orbit-teal);
+  color: white;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   INPUTS
+========================================================== */
+
+.form-control {
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  border-color: var(--orbit-teal);
+}
+
+/* ==========================================================
+   FORM FLOATING (Bootstrap)
+========================================================== */
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer {
+  color: var(--orbit-gray);
+}
+
+footer a {
+  color: var(--orbit-teal);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+/* ==========================================================
+   ACCORDION
+========================================================== */
+
+.accordion-item {
+  border: none;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(34, 40, 49, 0.12);
+}
+
+.accordion-button {
+  background: var(--orbit-dark);
+  color: var(--text-light);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--orbit-teal);
+  color: white;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* Flecha blanca */
+.accordion-button::after {
+  filter: brightness(0) invert(1);
+}
+
+.accordion-body {
+  background: white;
+}
+/* ==========================================================
+   MODAL
+========================================================== */
+.orbit-modal .modal-content {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.orbit-modal .modal-header {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #ffffff;
+  border-bottom: none;
+  padding: 18px 22px;
+}
+
+.orbit-modal .modal-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.orbit-modal .btn-close {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+.orbit-modal .btn-close:hover {
+  opacity: 1;
+}
+
+.orbit-modal .modal-body {
+  background: #f8fafc;
+  padding: 22px;
+}
+
+.orbit-modal .modal-footer {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 16px 22px;
+}
+
+.orbit-modal .form-label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.orbit-modal .form-control,
+.orbit-modal .form-select {
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 10px 12px;
+}
+
+.orbit-modal .form-control:focus,
+.orbit-modal .form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.18rem rgba(37, 99, 235, 0.18);
+}
+
+.orbit-modal .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 9px 16px;
+}
+
+/* ==========================================================
+   BUFFER MENSAJES
+========================================================== */
+
+.orbit-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(34, 40, 49, 0.14);
+}
+
+.orbit-card-header {
+  background: var(--orbit-dark);
+  color: var(--text-light);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orbit-card-header-primary {
+  background: linear-gradient(135deg, var(--orbit-dark), var(--orbit-gray));
+}
+
+.orbit-card-body {
+  padding: 20px;
+  background: #ffffff;
+}
+
+.orbit-input {
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+
+.orbit-input:focus {
+  border-color: var(--orbit-teal);
+  box-shadow: 0 0 0 0.18rem rgba(0, 173, 181, 0.22);
+}
+
+.btn-orbit-danger {
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-orbit-danger:hover {
+  background: #a93226;
+  color: white;
+}
+
+.orbit-badge {
+  background: var(--orbit-teal);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.orbit-table-wrapper {
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.orbit-table thead th {
+  background: var(--orbit-dark);
+  color: white;
+  border: none;
+  font-weight: 700;
+}
+
+.orbit-priority {
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.orbit-priority-p5 {
+  background: #dc3545;
+  color: white;
+}
+
+.orbit-priority-p4 {
+  background: #e55363;
+  color: white;
+}
+
+.orbit-priority-p3 {
+  background: #ffc107;
+  color: #222831;
+}
+
+.orbit-priority-p2 {
+  background: #6c7a89;
+  color: white;
+}
+
+.orbit-priority-p1 {
+  background: #8b949e;
+  color: white;
+}
+
+.orbit-table tbody tr.orbit-row-p5 {
+  background: rgba(220, 53, 69, 0.25);
+}
+
+.orbit-table tbody tr.orbit-row-p4 {
+  background: rgba(220, 53, 69, 0.25);
+}
+
+.orbit-table tbody tr.orbit-row-p3 {
+  background: rgba(255, 193, 7, 0.25);
+}
+
+.orbit-table tbody tr.orbit-row-p2 {
+  background: rgba(108, 117, 125, 0.22);
+}
+
+.orbit-table tbody tr.orbit-row-p1 {
+  background: rgba(248, 249, 250, 0.98);
+}
+
+.orbit-table tbody tr.orbit-row-p5:hover,
+.orbit-table tbody tr.orbit-row-p4:hover {
+  background: rgba(220, 53, 69, 0.32);
+}
+
+.orbit-table tbody tr.orbit-row-p3:hover {
+  background: rgba(255, 193, 7, 0.32);
+}
+
+.orbit-table tbody tr.orbit-row-p2:hover {
+  background: rgba(108, 117, 125, 0.3);
+}
+
+.orbit-table tbody tr.orbit-row-p1:hover {
+  background: rgba(233, 236, 239, 1);
+}
+
+.orbit-result {
+  border-radius: 12px;
+  padding: 14px;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
+
+/* ==========================================================
+   REPORTES GRAPHVIZ
+========================================================== */
+
+.orbit-header {
+  background: var(--orbit-dark);
+  color: var(--text-light);
+}
+
+.orbit-header h4,
+.orbit-header p {
+  color: var(--text-light);
+}
+
+/* ==========================================================
+   DATA VIEWS
+========================================================== */
+
+.orbit-view-frame {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98)),
+    radial-gradient(circle at top right, rgba(0, 173, 181, 0.08), transparent 42%);
+}
+
+.orbit-view-lead {
+  color: #64748b;
+  max-width: 680px;
+}
+
+.orbit-view-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.orbit-view-panel {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+}
+
+.orbit-view-panel-head {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.orbit-view-panel-copy {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.orbit-view-panel-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, rgba(0, 173, 181, 0.18), rgba(15, 23, 42, 0.08));
+  color: var(--orbit-teal);
+}
+
+.orbit-view-panel-text h3 {
+  margin-bottom: 0.35rem;
+}
+
+.orbit-view-panel-text p {
+  margin-bottom: 0;
+  color: #64748b;
+}
+
+.orbit-view-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(0, 173, 181, 0.12);
+  color: #0f766e;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.orbit-view-panel-body {
+  padding: 1.5rem;
+}
+
+.orbit-empty-state {
+  border: 1px dashed rgba(148, 163, 184, 0.5);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+  background: rgba(248, 250, 252, 0.95);
+}
+
+.orbit-data-table-wrap {
+  border: 1px solid #dbe3ec;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.orbit-data-table {
+  margin-bottom: 0;
+}
+
+.orbit-data-table thead th {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #ffffff;
+  border: none;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.orbit-data-table tbody td {
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+  vertical-align: middle;
+}
+
+.orbit-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.orbit-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.38rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.orbit-type-badge-equatorial {
+  background: rgba(34, 197, 94, 0.16);
+  color: #166534;
+}
+
+.orbit-type-badge-polar {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+}
+
+.orbit-code-surface {
+  border: 1px solid #dbe3ec;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.orbit-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(15, 23, 42, 0.82);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+.orbit-code-head span {
+  font-weight: 700;
+}
+
+.orbit-code-block {
+  margin: 0;
+  padding: 1.35rem;
+  min-height: 240px;
+  background:
+    radial-gradient(circle at top right, rgba(0, 173, 181, 0.14), transparent 34%),
+    #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.orbit-code-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+@media (max-width: 767.98px) {
+  .orbit-view-panel-head {
+    padding: 1.1rem 1.1rem 1rem;
+  }
+
+  .orbit-view-panel-body {
+    padding: 1.1rem;
+  }
+
+  .orbit-view-panel-copy {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+}

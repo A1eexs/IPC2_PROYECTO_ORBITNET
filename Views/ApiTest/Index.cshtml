@@ -1,0 +1,197 @@
+@{
+    ViewData["Title"] = L["Api_Title"].Value;
+}
+
+<div class="container mt-4">
+    <h3>
+        <i class="bi bi-plug me-2"></i>@L["Api_Title"]
+    </h3>
+
+    <div class="accordion" id="apiAccordion">
+
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button text-white" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseConfig">
+                    @L["Api_ConfigSectionTitle"]
+                </button>
+            </h2>
+            <div id="collapseConfig" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Api_XmlLabel"]</label>
+                        <textarea id="configXml" class="form-control"
+                                  rows="5"><?xml version="1.0" encoding="utf-8"?><orbitnet><constelaciones_ecuatoriales><satelite id="SAT-ECU-0001"><nombre>Starlink-Norte-A</nombre><enlace_ip>127.0.0.1</enlace_ip></satelite></constelaciones_ecuatoriales></orbitnet></textarea>
+                    </div>
+                    <button class="btn btn-orbit" onclick="testConfig()">@L["Api_Send"]</button>
+                    <pre id="configResult" class="mt-3 bg-light p-3 border rounded"></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button text-white collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseRelay">
+                    @L["Api_RelaySectionTitle"]
+                </button>
+            </h2>
+
+            <div id="collapseRelay" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <p class="text-muted">@L["Api_RelayDesc"]</p>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">@L["Api_HexLabel"]</label>
+                            <input type="text" id="relayCodigo" class="form-control" placeholder="@L["Api_HexPlaceholder"]" />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">@L["Api_EmisorLabel"]</label>
+                            <input type="text" id="relayEmisor" class="form-control"
+                                   placeholder="@L["Api_EmitterPlaceholder"]" />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">@L["Api_IpLabel"]</label>
+                            <input type="text" id="relayIp" class="form-control" placeholder="@L["Api_IpPlaceholder"]" />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">@L["Api_PriorityLabel"]</label>
+                            <select id="relayPrioridad" class="form-select">
+                                <option value="5">@L["Api_Prio5"]</option>
+                                <option value="4">@L["Api_Prio4"]</option>
+                                <option value="3">@L["Api_Prio3"]</option>
+                                <option value="2">@L["Api_Prio2"]</option>
+                                <option value="1">@L["Api_Prio1"]</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">@L["Api_ContentLabel"]</label>
+                            <textarea id="relayContenido" class="form-control" rows="3"
+                                      placeholder="@L["Api_ContentPlaceholder"]"></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-orbit" onclick="testRelay()">@L["Api_SendMsg"]</button>
+
+                    <pre id="relayResult" class="mt-3 bg-light p-3 border rounded"></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button text-white collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapseStep">
+                    @L["Api_StepSectionTitle"]
+                </button>
+            </h2>
+            <div id="collapseStep" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Api_TicksLabel"]</label>
+                        <input type="number" id="stepTicks" class="form-control w-25" value="1" min="1" />
+                    </div>
+                    <button class="btn btn-orbit" onclick="testStep()">@L["Api_Send"]</button>
+                    <pre id="stepResult" class="mt-3 bg-light p-3 border rounded"></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const apiRequiredFields = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_RequiredFields"].Value));
+        const apiInvalidIp = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_InvalidDestIp"].Value));
+        const apiInvalidEmitter = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_InvalidEmitter"].Value));
+        const apiInvalidPriority = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_InvalidPriority"].Value));
+        const apiSending = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_Sending"].Value));
+        const apiRequestError = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Api_RequestError"].Value));
+
+        async function testConfig() {
+            const xmlData = document.getElementById("configXml").value;
+            const res = await fetch("/api/v1/space/config", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ xml_data: xmlData })
+            });
+            const data = await res.json();
+            document.getElementById("configResult").textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function testRelay() {
+            const resultBox = document.getElementById("relayResult");
+
+            const codigo = document.getElementById("relayCodigo").value.trim();
+            const emisor = document.getElementById("relayEmisor").value.trim();
+            const destinoIp = document.getElementById("relayIp").value.trim();
+            const prioridad = parseInt(document.getElementById("relayPrioridad").value);
+            const contenido = document.getElementById("relayContenido").value.trim();
+
+            if (!codigo || !emisor || !destinoIp || !contenido) {
+                resultBox.textContent = apiRequiredFields;
+                return;
+            }
+
+            const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)$/;
+            const satRegex = /^SAT-(ECU|POL)-\d{4}$/;
+
+            if (!ipRegex.test(destinoIp)) {
+                resultBox.textContent = apiInvalidIp;
+                return;
+            }
+
+            if (!satRegex.test(emisor)) {
+                resultBox.textContent = apiInvalidEmitter;
+                return;
+            }
+
+            if (isNaN(prioridad) || prioridad < 1 || prioridad > 5) {
+                resultBox.textContent = apiInvalidPriority;
+                return;
+            }
+
+            const payload = {
+                CodigoHex: codigo,
+                EmisorId: emisor,
+                DestinoIp: destinoIp,
+                Prioridad: prioridad,
+                Contenido: contenido
+            };
+
+            resultBox.textContent = apiSending;
+
+            try {
+                const response = await fetch("/api/v1/space/relay", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Basic b3JiaXRuZXRfYWRtaW46VVNBQ19FQ1lTXzIwMjY="
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                resultBox.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultBox.textContent = apiRequestError + error;
+            }
+        }
+
+        async function testStep() {
+            const ticks = parseInt(document.getElementById("stepTicks").value);
+            const res = await fetch("/api/v1/space/simulation/step", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ticks: ticks })
+            });
+            const data = await res.json();
+            document.getElementById("stepResult").textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</div>

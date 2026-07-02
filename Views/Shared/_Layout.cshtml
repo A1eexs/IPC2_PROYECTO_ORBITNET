@@ -1,0 +1,148 @@
+@using System.Globalization
+@inject IConfiguration Configuration
+@{
+    string instancia = Configuration["ORBITNET_INSTANCE"] ?? "NORTE";
+    string appTitle = instancia == "SUR" ? "OrbitNet-Sur" : "OrbitNet-Norte";
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OrbitNet</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OrbitNet_NetCore.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg orbit-navbar orbit-navbar-shell mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand orbit-brand" asp-controller="Home" asp-action="Index">
+                    <span class="orbit-brand-icon">
+                        <i class="bi bi-stars"></i>
+                    </span>
+                    <span class="orbit-brand-copy">
+                        <span class="orbit-brand-title">@appTitle</span>
+                        <small class="orbit-brand-subtitle">@L["Nav_BrandSubtitle"]</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler orbit-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 orbit-nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                                <span>@L["Nav_LoadXml"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Matrix" asp-action="Index">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                <span>@L["Nav_Matrix"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Reports" asp-action="Index">
+                                <i class="bi bi-bar-chart-line"></i>
+                                <span>@L["Nav_Reports"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Satellites" asp-action="Index">
+                                <i class="bi bi-globe-americas"></i>
+                                <span>@L["Nav_Satellites"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Antennas" asp-action="Index">
+                                <i class="bi bi-broadcast-pin"></i>
+                                <span>@L["Nav_Antennas"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Avl" asp-action="Index">
+                                <i class="bi bi-diagram-3"></i>
+                                <span>@L["Nav_Avl"]</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link orbit-nav-link" asp-controller="Buffer" asp-action="Index">
+                                <i class="bi bi-inboxes"></i>
+                                <span>@L["Nav_Buffer"]</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle orbit-language-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-translate"></i>
+                                <span>@L["Nav_Language"]</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end orbit-language-menu">
+                                <li>
+                                    <form asp-controller="Language" asp-action="SetLanguage" method="post">
+                                        <input type="hidden" name="culture" value="es" />
+                                        <input type="hidden" name="returnUrl"
+                                               value="@Context.Request.Path@Context.Request.QueryString" />
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="bi bi-flag"></i> @L["Nav_Spanish"]
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form asp-controller="Language" asp-action="SetLanguage" method="post">
+                                        <input type="hidden" name="culture" value="en" />
+                                        <input type="hidden" name="returnUrl"
+                                               value="@Context.Request.Path@Context.Request.QueryString" />
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="bi bi-flag-fill"></i> @L["Nav_English"]
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - OrbitNet - <a asp-area="" asp-controller="Home"
+                                        asp-action="Privacy">@L["Footer_Privacy"]</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

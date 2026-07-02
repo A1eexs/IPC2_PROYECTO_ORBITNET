@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+
+  <!-- Navbar -->
+  <data name="Nav_LoadXml"><value>Load XML</value></data>
+  <data name="Nav_Matrix"><value>Matrix</value></data>
+  <data name="Nav_Satellites"><value>Satellites</value></data>
+  <data name="Nav_Antennas"><value>Antennas</value></data>
+  <data name="Nav_Avl"><value>AVL</value></data>
+  <data name="Nav_Bst"><value>BST</value></data>
+  <data name="Nav_Buffer"><value>Buffer</value></data>
+  <data name="Nav_Api"><value>API</value></data>
+
+  <!-- Home -->
+  <data name="Home_Title"><value>Configuration Load</value></data>
+  <data name="Home_CardTitle"><value>OrbitNet - Bulk XML Load</value></data>
+  <data name="Home_FileLabel"><value>XML File</value></data>
+  <data name="Home_LoadBtn"><value>Load Configuration</value></data>
+  <data name="Home_AuditTitle"><value>Audit History</value></data>
+  <data name="Home_ClearBtn"><value>Clear history</value></data>
+  <data name="Home_SearchPlaceholder"><value>Search by message or severity. Example: ERROR|ALERT</value></data>
+  <data name="Home_SearchBtn"><value>Search</value></data>
+  <data name="Home_NoEvents"><value>No events recorded or no matches found.</value></data>
+  <data name="Home_ColNum"><value>#</value></data>
+  <data name="Home_ColDate"><value>Date</value></data>
+  <data name="Home_ColTime"><value>Time</value></data>
+  <data name="Home_ColSeverity"><value>Severity</value></data>
+  <data name="Home_ColMessage"><value>Message</value></data>
+
+  <!-- Satellites -->
+  <data name="Sat_Title"><value>Satellites</value></data>
+  <data name="Sat_CardTitle"><value>Loaded Satellites</value></data>
+  <data name="Sat_NoData"><value>No data loaded yet. Load an XML file first.</value></data>
+  <data name="Sat_Total"><value>Total satellites:</value></data>
+  <data name="Sat_ColId"><value>ID</value></data>
+  <data name="Sat_ColName"><value>Name</value></data>
+  <data name="Sat_ColType"><value>Type</value></data>
+  <data name="Sat_ColIp"><value>IP</value></data>
+  <data name="Sat_ColFreq"><value>Frequency</value></data>
+  <data name="Sat_TypeEcu"><value>Equatorial</value></data>
+  <data name="Sat_TypePol"><value>Polar</value></data>
+
+  <!-- Antennas -->
+  <data name="Ant_Title"><value>Antennas</value></data>
+  <data name="Ant_CardTitle"><value>Ground Antennas</value></data>
+  <data name="Ant_NoData"><value>No antennas loaded. Load an XML file first.</value></data>
+  <data name="Ant_NoDataRow"><value>No data loaded yet.</value></data>
+  <data name="Ant_ColId"><value>ID</value></data>
+  <data name="Ant_ColName"><value>Name</value></data>
+  <data name="Ant_ColIp"><value>IP</value></data>
+  <data name="Ant_ColRow"><value>Row</value></data>
+  <data name="Ant_ColCol"><value>Column</value></data>
+
+  <!-- AVL -->
+  <data name="Avl_Title"><value>AVL Tree</value></data>
+  <data name="Avl_CardTitle"><value>AVL Tree - Satellite Registry</value></data>
+  <data name="Avl_SearchLabel"><value>Search satellite by ID:</value></data>
+  <data name="Avl_SearchBtn"><value>Search</value></data>
+  <data name="Avl_Found"><value>Satellite found:</value></data>
+  <data name="Avl_NotFound"><value>No satellite found with ID:</value></data>
+  <data name="Avl_NoData"><value>No data loaded yet. Load an XML file first.</value></data>
+  <data name="Avl_ColId"><value>ID</value></data>
+  <data name="Avl_ColName"><value>Name</value></data>
+  <data name="Avl_ColIp"><value>IP</value></data>
+  <data name="Avl_ColFreq"><value>Frequency</value></data>
+  <data name="Avl_ColHeight"><value>Height</value></data>
+  <data name="Avl_ColBalance"><value>Balance Factor</value></data>
+  <data name="Avl_AsciiTitle"><value>AVL Tree in ASCII format</value></data>
+
+  <!-- Matrix -->
+  <data name="Matrix_Title"><value>Orthogonal Sparse Matrix</value></data>
+  <data name="Matrix_CardTitle"><value>Orthogonal Sparse Matrix</value></data>
+  <data name="Matrix_Loaded"><value>Matrix loaded: Visualization generated with Graphviz from in-memory matrix.</value></data>
+  <data name="Matrix_Pending"><value>Pending: Load an XML file first from</value></data>
+  <data name="Matrix_PendingLink"><value>Load XML</value></data>
+  <data name="Matrix_NoData"><value>No data loaded yet.</value></data>
+
+   <!-- Matrix botones -->
+  <data name="Matrix_BtnAdd"><value>Add to Matrix</value></data>
+  <data name="Matrix_BtnDelete"><value>Remove from Matrix</value></data>
+  <data name="Matrix_BtnPurge"><value>Purge all</value></data>
+  <data name="Matrix_BtnCancel"><value>Cancel</value></data>
+  <data name="Matrix_BtnInsert"><value>Insert</value></data>
+  <data name="Matrix_BtnDeleteConfirm"><value>Delete</value></data>
+  <data name="Matrix_ModalAddTitle"><value>Add node to matrix</value></data>
+  <data name="Matrix_ModalDeleteTitle"><value>Remove node from matrix</value></data>
+  <data name="Matrix_LblRow"><value>Row</value></data>
+  <data name="Matrix_LblCol"><value>Column</value></data>
+  <data name="Matrix_LblType"><value>Type</value></data>
+  <data name="Matrix_LblId"><value>ID</value></data>
+  <data name="Matrix_LblName"><value>Name</value></data>
+  <data name="Matrix_LblIp"><value>IP Address</value></data>
+  <data name="Matrix_LblFreq"><value>Frequency</value></data>
+  <data name="Matrix_SelectType"><value>-- Select --</value></data>
+  <data name="Matrix_TypeEcu"><value>Equatorial satellite</value></data>
+  <data name="Matrix_TypePol"><value>Polar satellite</value></data>
+  <data name="Matrix_TypeAnt"><value>Antenna</value></data>
+  <data name="Matrix_DeleteWarning"><value>This action will remove the node at the specified row and column.</value></data>
+  <data name="Matrix_PurgeConfirm"><value>Are you sure you want to purge all memory? This will delete the matrix, satellites, AVL and BST.</value></data>
+
+  <!-- Buffer -->
+  <data name="Buf_Title"><value>Message Buffer</value></data>
+  <data name="Buf_EnqueueTitle"><value>Enqueue Message (AbbNode)</value></data>
+  <data name="Buf_SelectLabel"><value>Select Satellite</value></data>
+  <data name="Buf_SelectAll"><value>-- Show all --</value></data>
+  <data name="Buf_HexLabel"><value>Packet Code</value></data>
+  <data name="Buf_HexHint"><value>(4 hex characters, e.g.: A19F)</value></data>
+  <data name="Buf_EmisorLabel"><value>Sender ID</value></data>
+  <data name="Buf_EmisorHint"><value>(SAT-ECU-XXXX or SAT-POL-XXXX)</value></data>
+  <data name="Buf_DestIpLabel"><value>Ground Destination IP</value></data>
+  <data name="Buf_PriorityLabel"><value>Priority (1-5)</value></data>
+  <data name="Buf_Prio5"><value>5 - Critical Alert</value></data>
+  <data name="Buf_Prio4"><value>4 - High</value></data>
+  <data name="Buf_Prio3"><value>3 - Medium</value></data>
+  <data name="Buf_Prio2"><value>2 - Low</value></data>
+  <data name="Buf_Prio1"><value>1 - Minimal</value></data>
+  <data name="Buf_ContentLabel"><value>Content</value></data>
+  <data name="Buf_ContentPlaceholder"><value>Message body...</value></data>
+  <data name="Buf_EnqueueBtn"><value>Enqueue Message (BST)</value></data>
+  <data name="Buf_DequeueBtn"><value>Dequeue Highest Priority</value></data>
+  <data name="Buf_QueueTitle"><value>Active Priority Queue</value></data>
+  <data name="Buf_Messages"><value>messages</value></data>
+  <data name="Buf_Dispatched"><value>Dispatched:</value></data>
+  <data name="Buf_Priority"><value>Priority:</value></data>
+  <data name="Buf_Destination"><value>Destination:</value></data>
+  <data name="Buf_ColPriority"><value>Priority</value></data>
+  <data name="Buf_ColCode"><value>Code</value></data>
+  <data name="Buf_ColOrigin"><value>Origin</value></data>
+  <data name="Buf_ColIp"><value>Ground IP</value></data>
+  <data name="Buf_ColContent"><value>Message</value></data>
+  <data name="Buf_NoMessages"><value>No messages in queue. Load an XML and enqueue messages.</value></data>
+
+  <!-- BST -->
+  <data name="Bst_Title"><value>Binary Search Tree</value></data>
+  <data name="Bst_CardTitle"><value>Binary Search Tree (BST)</value></data>
+  <data name="Bst_SearchLabel"><value>Search by ID:</value></data>
+  <data name="Bst_SearchBtn"><value>Search</value></data>
+  <data name="Bst_Found"><value>Node found:</value></data>
+  <data name="Bst_NotFound"><value>No node found with ID:</value></data>
+  <data name="Bst_NoData"><value>No data loaded yet. Load an XML file first.</value></data>
+  <data name="Bst_ColId"><value>ID</value></data>
+  <data name="Bst_ColName"><value>Name</value></data>
+  <data name="Bst_ColIp"><value>IP</value></data>
+  <data name="Bst_ColFreq"><value>Frequency</value></data>
+
+  <!-- Footer -->
+  <data name="Footer_Privacy"><value>Privacy</value></data>
+
+  <!-- Reports -->
+  <data name="Rep_Title"><value>Graphviz Reports</value></data>
+  <data name="Rep_Subtitle"><value>Dynamic visualization of data structures using Graphviz and SVG.</value></data>
+  <data name="Rep_Memory"><value>Memory State</value></data>
+  <data name="Rep_MemoryDesc"><value>Visualizes the orthogonal matrix and connections between nodes, headers and pointers.</value></data>
+  <data name="Rep_Route"><value>Route Traceability</value></data>
+  <data name="Rep_RouteDesc"><value>Visualizes the physical hops of the last routed packet and the route followed within the satellite network.</value></data>
+  <data name="Rep_Buffer"><value>Satellite Buffer State</value></data>
+  <data name="Rep_BufferDesc"><value>Shows the general state of satellite buffers and stored messages.</value></data>
+  <data name="Rep_Generate"><value>Generate report</value></data>
+  <data name="Rep_Area"><value>Visualization area</value></data>
+  <data name="Rep_AreaDesc"><value>Select a card to generate the corresponding report.</value></data>
+  <data name="Rep_None"><value>No report generated</value></data>
+  <data name="Rep_NoneDesc"><value>Select one of the available reports to visualize the structure.</value></data>
+  <data name="Rep_Current"><value>Current report:</value></data>
+  <data name="Rep_NoSvg"><value>This report does not yet generate an SVG graphic.</value></data>
+
+  <!-- ApiTest -->
+  <data name="Api_Title"><value>Test REST API</value></data>
+  <data name="Api_XmlLabel"><value>XML Data</value></data>
+  <data name="Api_Send"><value>Send</value></data>
+  <data name="Api_RelayDesc"><value>Sends a data packet to a destination IP. If the IP does not belong to this instance, the system will automatically forward it to the sibling instance.</value></data>
+  <data name="Api_HexLabel"><value>Hexadecimal Code</value></data>
+  <data name="Api_EmisorLabel"><value>Emitter Satellite</value></data>
+  <data name="Api_IpLabel"><value>Destination IP</value></data>
+  <data name="Api_PriorityLabel"><value>Priority</value></data>
+  <data name="Api_ContentLabel"><value>Message Content</value></data>
+  <data name="Api_SendMsg"><value>Send message</value></data>
+  <data name="Api_TicksLabel"><value>Number of Ticks</value></data>
+
+  <!-- Reportes -->
+  <data name="Nav_Reports"><value>Reports</value></data>
+
+  <!-- Buffer simulacion -->
+  <data name="Buf_SimTitle"><value>Tick simulation</value></data>
+  <data name="Buf_CurrentTick"><value>Current tick</value></data>
+  <data name="Buf_TicksAdvance"><value>Ticks to advance</value></data>
+  <data name="Buf_AdvanceBtn"><value>Advance Simulation</value></data>
+
+   <!-- Home -->
+  <data name="Home_SelectFile"><value>Select file</value></data>
+  <data name="Home_NoFile"><value>No file selected</value></data>
+
+  <data name="Buf_LastRoute"><value>Last route:</value></data>
+
+  <data name="Matrix_ColRow"><value>Row</value></data>
+  <data name="Matrix_ColCol"><value>Column</value></data>
+  <data name="Matrix_ColType"><value>Type</value></data>
+  <data name="Matrix_ColId"><value>ID</value></data>
+  <data name="Matrix_ColName"><value>Name</value></data>
+  <data name="Matrix_ColIp"><value>IP</value></data>
+  <data name="Matrix_ColUp"><value>Up</value></data>
+  <data name="Matrix_ColDown"><value>Down</value></data>
+  <data name="Matrix_ColLeft"><value>Left</value></data>
+  <data name="Matrix_ColRight"><value>Right</value></data>
+
+  <!-- Shared -->
+  <data name="Nav_BrandSubtitle"><value>Satellite Simulation Network</value></data>
+  <data name="Nav_Language"><value>Language</value></data>
+  <data name="Nav_Spanish"><value>Spanish</value></data>
+  <data name="Nav_English"><value>English</value></data>
+  <data name="Common_NotAvailable"><value>Not available</value></data>
+
+  <!-- Satellites view -->
+  <data name="Sat_Subtitle"><value>Quick overview of satellites currently registered in memory, including type, link and available frequency.</value></data>
+  <data name="Sat_HeaderChip"><value>Orbital view</value></data>
+  <data name="Sat_TableTitle"><value>Satellite inventory</value></data>
+  <data name="Sat_TableDesc"><value>AVL-sorted list with the main data of every loaded satellite.</value></data>
+
+  <!-- Antennas view -->
+  <data name="Ant_Subtitle"><value>Clean panel to review ground antennas, map position and recorded connectivity.</value></data>
+  <data name="Ant_HeaderChip"><value>Ground network</value></data>
+  <data name="Ant_TableTitle"><value>Antenna nodes</value></data>
+  <data name="Ant_TableDesc"><value>Snapshot of active antennas with coordinates ready for inspection.</value></data>
+
+  <!-- AVL view -->
+  <data name="Avl_Subtitle"><value>Technical reading of the satellite AVL tree to review balance, height and current structure.</value></data>
+  <data name="Avl_HeaderChip"><value>Balanced tree</value></data>
+  <data name="Avl_TableDesc"><value>Text representation of the tree for quick inspection from the interface.</value></data>
+
+  <!-- Reports -->
+  <data name="Rep_NoneSelected"><value>No report selected</value></data>
+  <data name="Rep_HeaderBadge"><value>RAM / SVG</value></data>
+  <data name="Rep_MemoryReportTitle"><value>Physical memory state - Orthogonal matrix</value></data>
+  <data name="Rep_MemoryReportDesc"><value>Report generated from the linked nodes of the orthogonal matrix.</value></data>
+  <data name="Rep_RouteReportTitle"><value>Relay route traceability</value></data>
+  <data name="Rep_RouteReportDesc"><value>Visualizes the physical hops of the last routed packet, highlighting nodes and links in use.</value></data>
+  <data name="Rep_RouteEmitter"><value>Emitter:</value></data>
+  <data name="Rep_RouteDestination"><value>Destination:</value></data>
+  <data name="Rep_RouteHops"><value>Hops:</value></data>
+  <data name="Rep_BufferReportTitle"><value>Unified satellite buffer state matrix</value></data>
+  <data name="Rep_BufferReportDesc"><value>Visualizes the state of all active satellite buffers and the next message by priority.</value></data>
+
+  <!-- Home -->
+  <data name="Home_SelectXmlMessage"><value>You must select an XML file.</value></data>
+
+  <!-- Matrix -->
+  <data name="Matrix_IdPlaceholder"><value>SAT-ECU-0001 / SAT-POL-1001 / ANT-GTM-401</value></data>
+  <data name="Matrix_RowColRange"><value>Row must be between -90 and 90, and column between -180 and 180.</value></data>
+  <data name="Matrix_PositionOccupied"><value>Position [{0},{1}] is already occupied.</value></data>
+  <data name="Matrix_IdExists"><value>A node with ID '{0}' already exists.</value></data>
+  <data name="Matrix_IpExists"><value>IP '{0}' already exists in the matrix.</value></data>
+  <data name="Matrix_FrequencyExists"><value>Frequency '{0}' already exists in the matrix.</value></data>
+  <data name="Matrix_InsertFailed"><value>The node could not be inserted into the matrix.</value></data>
+  <data name="Matrix_InsertSuccess"><value>Node inserted into the matrix successfully.</value></data>
+  <data name="Matrix_NodeMissing"><value>No node exists at position ({0}, {1}).</value></data>
+  <data name="Matrix_DeleteSuccess"><value>Node {0} was removed successfully from position ({1}, {2}).</value></data>
+  <data name="Matrix_DeleteFailed"><value>The node at position ({0}, {1}) could not be removed.</value></data>
+  <data name="Matrix_PurgeSuccess"><value>All memory was purged: matrix, AVL, BST and counters.</value></data>
+
+  <!-- Buffer -->
+  <data name="Buf_AntennaHint"><value>(Antenna)</value></data>
+  <data name="Buf_ColBuffer"><value>Buffer</value></data>
+  <data name="Buf_TickLabel"><value>Tick</value></data>
+  <data name="Buf_ProcessedLabel"><value>Processed:</value></data>
+  <data name="Buf_TicksInvalid"><value>The number of ticks must be greater than 0.</value></data>
+  <data name="Buf_TicksLoading"><value>Advancing simulation...</value></data>
+  <data name="Buf_TicksError"><value>The simulation could not be advanced: </value></data>
+  <data name="Buf_ErrorHexEmpty"><value>Packet code cannot be empty.</value></data>
+  <data name="Buf_ErrorEmitterEmpty"><value>Emitter ID cannot be empty.</value></data>
+  <data name="Buf_ErrorDestEmpty"><value>Destination IP cannot be empty.</value></data>
+  <data name="Buf_ErrorContentEmpty"><value>Message content cannot be empty.</value></data>
+  <data name="Buf_ErrorHexInvalid"><value>Packet code must be exactly 4 hexadecimal characters. Example: A19F.</value></data>
+  <data name="Buf_ErrorEmitterInvalid"><value>Emitter ID '{0}' must match SAT-ECU-XXXX or SAT-POL-XXXX.</value></data>
+  <data name="Buf_ErrorDestInvalid"><value>Destination IP '{0}' is not a valid IPv4 address.</value></data>
+  <data name="Buf_ErrorDestNotAntenna"><value>Destination IP '{0}' must belong to a ground antenna.</value></data>
+  <data name="Buf_ErrorPriorityRange"><value>Priority must be a value between 1 and 5.</value></data>
+  <data name="Buf_ErrorNoSatellites"><value>No satellites are loaded. Load an XML file first.</value></data>
+  <data name="Buf_ErrorHexExists"><value>Hex code '{0}' already exists in another buffer.</value></data>
+  <data name="Buf_ErrorEmitterMissing"><value>Emitter satellite '{0}' does not exist or is not valid.</value></data>
+  <data name="Buf_ErrorNodeMissing"><value>The specified node does not exist in the matrix.</value></data>
+  <data name="Buf_ErrorNodeNotSatellite"><value>You can only dequeue from satellite buffers.</value></data>
+  <data name="Buf_ErrorBufferEmpty"><value>Buffer {0} is empty.</value></data>
+  <data name="Buf_EnqueueSuccess"><value>Message '{0}' was queued in {1} with priority {2}.</value></data>
+  <data name="Buf_DequeueSuccess"><value>Priority {0} message dispatched from {1}.</value></data>
+
+  <!-- API test -->
+  <data name="Api_ConfigSectionTitle"><value>POST /api/v1/space/config - Load XML</value></data>
+  <data name="Api_RelaySectionTitle"><value>POST /api/v1/space/relay - Inter-satellite routing</value></data>
+  <data name="Api_StepSectionTitle"><value>POST /api/v1/space/simulation/step - Advance ticks</value></data>
+  <data name="Api_HexPlaceholder"><value>Example: A19F</value></data>
+  <data name="Api_EmitterPlaceholder"><value>Example: SAT-ECU-0001</value></data>
+  <data name="Api_IpPlaceholder"><value>Example: 10.0.0.90</value></data>
+  <data name="Api_Prio5"><value>5 - Critical</value></data>
+  <data name="Api_Prio4"><value>4 - High</value></data>
+  <data name="Api_Prio3"><value>3 - Medium</value></data>
+  <data name="Api_Prio2"><value>2 - Low</value></data>
+  <data name="Api_Prio1"><value>1 - Minimal</value></data>
+  <data name="Api_ContentPlaceholder"><value>Write the data packet content...</value></data>
+  <data name="Api_RequiredFields"><value>All fields are required.</value></data>
+  <data name="Api_InvalidDestIp"><value>Destination IP is not valid.</value></data>
+  <data name="Api_InvalidEmitter"><value>Emitter satellite ID is not valid. It must follow SAT-ECU-XXXX or SAT-POL-XXXX.</value></data>
+  <data name="Api_InvalidPriority"><value>Priority must be a number between 1 and 5.</value></data>
+  <data name="Api_Sending"><value>Sending message...</value></data>
+  <data name="Api_RequestError"><value>Error while sending the request: </value></data>
+
+  <!-- Privacy -->
+  <data name="Privacy_Title"><value>Privacy</value></data>
+  <data name="Privacy_Body"><value>This page summarizes OrbitNet's privacy policy.</value></data>
+
+  <!-- Error -->
+  <data name="Error_Title"><value>Error</value></data>
+  <data name="Error_Header"><value>Error.</value></data>
+  <data name="Error_Subheader"><value>An error occurred while processing your request.</value></data>
+  <data name="Error_RequestId"><value>Request ID:</value></data>
+  <data name="Error_DevMode"><value>Development Mode</value></data>
+  <data name="Error_DevBody1"><value>Switching to the Development environment will display more detailed information about the error that occurred.</value></data>
+  <data name="Error_DevBody2"><value>The Development environment should not be enabled for deployed applications. For local debugging, set ASPNETCORE_ENVIRONMENT to Development and restart the application.</value></data>
+</root>

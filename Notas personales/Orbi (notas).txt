@@ -1,0 +1,119 @@
+NOTAS DE TODO EL PROYECTO
+
+IXmlIngestionService.cs - INTERFACE | La interfaz existe para que cualquier clase que procese XML tenga los mismos métodos y pueda usarse de la misma forma.
+
+Teoria: Una interfaz sirve para definir qué métodos debe tener una clase, permitiendo cambiar la implementación sin modificar el resto del programa.
+
+--
+
+XmlIngestionService | es la clase que procesa la carga masiva XML: recibe el archivo, lo interpreta, valida sus datos, crea los modelos y los inserta en las estructuras de memoria del proyecto.
+
+
+--
+
+OrbitNetRegexValidator
+El OrbitNetRegexValidator era la clase encargada de validar que toda la información leída del XML cumpliera con las reglas del proyecto antes de crear los objetos o guardarlos en las estructuras.
+
+Su responsabilidad debe ser:
+
+Validar IDs.
+Validar IP.
+Validar coordenadas.
+Validar frecuencia.
+Validar campos obligatorios.
+Devolver un mensaje de error cuando algo falle.
+
+--
+
+MatrixNode - Cada nodo representa un satélite o una antena dentro de una posición, un MatrixNode representa una celda dentro de la matriz.
+
+Su propósito es guardar un elemento de la red (satélite o antena) y mantener referencias hacia los nodos vecinos.
+
+--
+
+OrthogonalMatrix - Guardar satélites y antenas en posiciones lógicas de fila y columna, sin crear espacios vacíos en memoria.
+
+
+Al insertar un nodo en la matriz, no solo se guarda su información, sino que también se actualizan sus punteros (Up, Down, Left y Right) y los de sus nodos vecinos. De esta manera, cada nodo conoce los elementos que tiene alrededor, formando la estructura ortogonal.
+
+--
+
+OrbitNetMemoryStore es una de las clases más importantes del proyecto, porque es la memoria principal del sistema.
+
+OrbitNetMemoryStore es la memoria compartida del proyecto. Contiene las estructuras principales (AVL y matriz ortogonal) y otros datos de apoyo, como los contadores de columnas. Gracias a que todos los servicios utilizan la misma instancia de OrbitNetMemoryStore, la información permanece disponible entre distintas cargas de XML y no se pierde mientras la aplicación siga ejecutándose.
+
+--
+
+HeaderNode - Es el nodo cabecera de una fila o una columna. Su función es organizar la matriz. Contiene el índice de la fila o columna (Index), un puntero a la siguiente cabecera (Next) y un puntero al primer nodo de datos asociado (Access). Gracias a Access podemos entrar directamente a una fila o columna sin recorrer toda la matriz
+
+¿Por qué no usamos un arreglo?
+
+Porque el proyecto exige implementar una matriz dispersa ortogonal con punteros, no una matriz tradicional. Las cabeceras permiten almacenar únicamente las filas y columnas que realmente contienen datos, ahorrando memoria cuando hay muchas posiciones vacías.
+
+--
+
+MatrixGraphvizService - recorre la matriz ortogonal y genera el código DOT necesario para dibujar su estado en memoria. Representa cabeceras de filas, cabeceras de columnas, nodos reales y las conexiones entre punteros horizontales (Left/Right) y verticales (Up/Down). No modifica la matriz; solo la visualiza.
+
+"La matriz almacena únicamente los nodos y sus punteros en memoria. MatrixGraphvizService recorre esa estructura y la traduce a código DOT, que es un lenguaje de texto que Graphviz entiende. Luego Graphviz convierte ese DOT en un SVG, y finalmente el controlador envía ese SVG a la vista para que el usuario pueda visualizar gráficamente el estado actual de la matriz."
+
+-- 
+
+GraphvizCompilador - recibe código DOT, ejecuta Graphviz (dot.exe) como proceso externo y devuelve el SVG generado. No construye el gráfico ni conoce las estructuras; únicamente compila la descripción DOT a una imagen SVG para mostrarla en la vista.
+
+No sabe qué es una matriz, AVL, satélite o antena. Solo recibe texto DOT y lo manda a Graphviz.
+
+Process
+"Porque Graphviz es un programa externo (dot.exe). Con Process lo ejecutamos desde C#, le enviamos el código DOT por la entrada estándar y leemos el SVG generado desde la salida estándar."
+
+--
+
+MatrixController - actúa como intermediario entre la memoria y la interfaz. Obtiene la matriz almacenada en OrbitNetMemoryStore, utiliza MatrixGraphvizService para generar el código DOT, lo envía a GraphvizCompilador para convertirlo en un SVG y finalmente pasa ese SVG a la vista para que el usuario pueda visualizar la estructura de la matriz.
+
+-- 
+
+Representación:
+
+1. Usuario carga XML
+                │
+                ▼
+2. XmlIngestionService
+   • Lee el XML
+   • Valida
+   • Crea objetos
+   • Inserta en AVL
+   • Inserta en Matriz
+                │
+                ▼
+3. OrbitNetMemoryStore
+   Guarda el AVL y la Matriz en memoria (RAM)
+                │
+                ▼
+4. MatrixGraphvizService
+   Recorre la matriz y genera código DOT
+                │
+                ▼
+5. GraphvizCompilador
+   Convierte DOT → SVG usando Graphviz
+                │
+                ▼
+6. MatrixController
+   Envía el SVG a la vista
+                │
+                ▼
+7. Usuario visualiza la matriz
+
+-- 
+
+Punteros: 
+La matriz ortogonal mantiene sus enlaces mediante cuatro referencias (Up, Down, Left y Right). Durante la inserción se enlaza el nuevo nodo con sus vecinos correspondientes y, durante la eliminación, se realiza un proceso de reconexión de punteros (reencadenamiento de nodos), actualizando las referencias de los nodos adyacentes y, cuando es necesario, las cabeceras de filas y columnas. Esto garantiza que la estructura permanezca consistente después de cualquier inserción o eliminación.
+
+"¿cómo se llama ese proceso?"
+
+"Se realiza una reconexión de punteros, también conocida como reencadenamiento de nodos, donde se actualizan las referencias de los nodos vecinos para mantener la integridad de la estructura."
+
+
+Buffer a la inversa 1-5 (prioridad)
+Reporte recorrido otro color
+Detalles matriz esteticos
+Avl recorrido (Preorder)
+

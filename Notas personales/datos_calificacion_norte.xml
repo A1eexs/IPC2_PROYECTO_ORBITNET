@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<orbitnet>
+    <constelaciones_ecuatoriales>
+        <satelite id="SAT-ECU-0001">
+            <nombre>Starlink-Norte-A</nombre>
+            <enlace_ip>127.0.0.1</enlace_ip>
+        </satelite>
+        <satelite id="SAT-ECU-0002">
+            <nombre>Starlink-Norte-B</nombre>
+            <enlace_ip>127.0.0.1</enlace_ip>
+        </satelite>
+        <satelite id="SAT-ECU-0003">
+            <nombre>Starlink-Norte-C</nombre>
+            <enlace_ip>127.0.0.1</enlace_ip>
+        </satelite>
+        <satelite id="SAT-ECU-0004">
+            <nombre>Starlink-Norte-D</nombre>
+            <enlace_ip>127.0.0.1</enlace_ip>
+        </satelite>
+    </constelaciones_ecuatoriales>
+    <orbitas_polares>
+        <polar id="POLAR-NORTE-S">
+            <satelite id="SAT-POL-1001">
+                <nombre>Polar-Norte-1</nombre>
+                <frecuencia>450.15</frecuencia>
+            </satelite>
+            <satelite id="SAT-POL-1002">
+                <nombre>Polar-Norte-2</nombre>
+                <frecuencia>450.30</frecuencia>
+            </satelite>
+            <satelite id="SAT-POL-1003">
+                <nombre>Polar-Norte-3</nombre>
+                <frecuencia>450.45</frecuencia>
+            </satelite>
+            <satelite id="SAT-POL-1004">
+                <nombre>Polar-Norte-4</nombre>
+                <frecuencia>450.60</frecuencia>
+            </satelite>
+        </polar>
+    </orbitas_polares>
+    <antenas_terrestres>
+        <antena id="ANT-GTM-0001">
+            <nombre>Estacion Guatemala Occidental</nombre>
+            <coordenadas>14.5891,1.1122</coordenadas>
+            <ip_nodo>10.0.0.10</ip_nodo>
+        </antena>
+        <antena id="ANT-GTM-0003">
+            <nombre>Estacion Guatemala Oriental</nombre>
+            <coordenadas>14.9912,3.4567</coordenadas>
+            <ip_nodo>10.0.0.30</ip_nodo>
+        </antena>
+        <antena id="ANT-GTM-0005">
+            <nombre>Estacion de Enlace</nombre>
+            <coordenadas>0.1234,4.5678</coordenadas>
+            <ip_nodo>10.0.0.50</ip_nodo>
+        </antena>
+    </antenas_terrestres>
+</orbitnet>

@@ -1,0 +1,478 @@
+@using OrbitNet_NetCore.Models
+@using OrbitNet_NetCore.Structures.Buffer
+@using OrbitNet_NetCore.Structures.OrthogonalMatrix
+
+@{
+    ViewData["Title"] = L["Buf_Title"].Value;
+    HeaderNode? rowHeaders = ViewBag.RowHeaders as HeaderNode;
+    int totalMsgs = ViewBag.TotalMessages ?? 0;
+    bool hasMessages = ViewBag.HasMessages ?? false;
+    int currentTick = ViewBag.CurrentTick ?? 0;
+    string lastRelayTrace = ViewBag.LastRelayTraceText ?? string.Empty;
+    SimulationStepResult? lastSimulationResult = ViewBag.LastSimulationResult as SimulationStepResult;
+    string selectedEmitter = ViewBag.EmisorId ?? string.Empty;
+}
+
+<div class="container mt-4">
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger orbit-alert">
+            <i class="bi bi-x-circle me-2"></i>@ViewBag.Error
+        </div>
+    }
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success orbit-alert">
+            <i class="bi bi-check-circle me-2"></i>@ViewBag.Success
+        </div>
+    }
+
+    <pre id="simulationResult" class="mt-3 orbit-result d-none"></pre>
+
+    <div class="orbit-card mb-4">
+        <div class="orbit-card-header orbit-card-header-primary">
+            <h5 class="mb-0">
+                <i class="bi bi-hourglass-split me-2"></i>
+                @L["Buf_SimTitle"]
+            </h5>
+        </div>
+
+        <div class="orbit-card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">@L["Buf_CurrentTick"]</label>
+                    <input type="text" class="form-control orbit-input" value="@currentTick" readonly />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">@L["Buf_TicksAdvance"]</label>
+                    <input type="number" id="ticksInput" class="form-control orbit-input" min="1" value="1" />
+                </div>
+
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-orbit w-100" onclick="avanzarSimulacion()">
+                        <i class="bi bi-fast-forward-circle me-2"></i>
+                        @L["Buf_AdvanceBtn"]
+                    </button>
+                </div>
+            </div>
+
+            @if (lastSimulationResult != null)
+            {
+                <div class="alert alert-info orbit-alert mt-3 mb-0">
+                    <strong>@lastSimulationResult.Status</strong>
+                    |
+                    @L["Buf_TickLabel"] @lastSimulationResult.CurrentTick
+                    |
+                    @L["Buf_ProcessedLabel"] @lastSimulationResult.EventsProcessed
+                    <br />
+                    @lastSimulationResult.Details
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(lastRelayTrace))
+            {
+                <div class="alert alert-secondary orbit-alert mt-3 mb-0">
+                    <strong>@L["Buf_LastRoute"]</strong> @lastRelayTrace
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="orbit-card mb-4">
+                <div class="orbit-card-header orbit-card-header-primary">
+                    <h5 class="mb-0">
+                        <i class="bi bi-send-plus me-2"></i>
+                        @L["Buf_EnqueueTitle"]
+                    </h5>
+                </div>
+
+                <div class="orbit-card-body">
+                    <form method="post" action="/Buffer/Enqueue">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                @L["Buf_HexLabel"]
+                                <small class="text-muted">@L["Buf_HexHint"]</small>
+                            </label>
+                            <input type="text" id="relayCodigo" name="hexCode" class="form-control" placeholder="A19F" value="@ViewBag.HexCode" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                @L["Buf_EmisorLabel"]
+                                <small class="text-muted">@L["Buf_EmisorHint"]</small>
+                            </label>
+
+                            <select id="relayEmisor" name="emisorId" class="form-select orbit-input">
+                                <option value="">@L["Buf_SelectLabel"]</option>
+
+                                @{
+                                    HeaderNode? emitterHeader = rowHeaders;
+                                }
+
+                                @while (emitterHeader != null)
+                                {
+                                    MatrixNode? node = emitterHeader.Access;
+
+                                    while (node != null)
+                                    {
+                                        if (node.NodeType == "SATELLITE")
+                                        {
+                                            <option value="@node.Id" selected="@(selectedEmitter == node.Id)">
+                                                @node.Name (@node.Id)
+                                            </option>
+                                        }
+
+                                        node = node.Right;
+                                    }
+
+                                    emitterHeader = emitterHeader.Next;
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                @L["Buf_DestIpLabel"]
+                                <small class="text-muted">@L["Buf_AntennaHint"]</small>
+                            </label>
+
+                            <input type="text"
+                                   id="relayIp"
+                                   name="destIp"
+                                   class="form-control orbit-input"
+                                   placeholder="10.0.0.50"
+                                   value="@ViewBag.DestIp" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">@L["Buf_PriorityLabel"]</label>
+
+                            <select id="relayPrioridad" name="priority" class="form-select orbit-input">
+                                @{
+                                    int currentPriority = ViewBag.Priority != null ? (int)ViewBag.Priority : 5;
+                                }
+
+                                <option value="5" selected="@(currentPriority == 5)">@L["Buf_Prio5"]</option>
+                                <option value="4" selected="@(currentPriority == 4)">@L["Buf_Prio4"]</option>
+                                <option value="3" selected="@(currentPriority == 3)">@L["Buf_Prio3"]</option>
+                                <option value="2" selected="@(currentPriority == 2)">@L["Buf_Prio2"]</option>
+                                <option value="1" selected="@(currentPriority == 1)">@L["Buf_Prio1"]</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">@L["Buf_ContentLabel"]</label>
+
+                            <textarea id="relayContenido"
+                                      name="content"
+                                      class="form-control orbit-input"
+                                      rows="3"
+                                      placeholder="@L["Buf_ContentPlaceholder"]">@ViewBag.Content</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-orbit w-100">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            @L["Buf_EnqueueBtn"]
+                        </button>
+                    </form>
+
+                    <form method="post" action="/Buffer/Dequeue" class="mt-3">
+                        <input type="hidden" name="row" id="dequeueRow" value="0" />
+                        <input type="hidden" name="col" id="dequeueCol" value="0" />
+
+                        <button type="submit" class="btn btn-orbit-danger w-100">
+                            <i class="bi bi-box-arrow-up me-2"></i>
+                            @L["Buf_DequeueBtn"]
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="orbit-card">
+                <div class="orbit-card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-diagram-2 me-2"></i>
+                        @L["Buf_QueueTitle"]
+                    </h5>
+
+                    <span class="orbit-badge">
+                        @totalMsgs @L["Buf_Messages"]
+                    </span>
+                </div>
+
+                <div class="orbit-card-body">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Buf_SelectLabel"]</label>
+
+                        <select id="nodeSelect" class="form-select orbit-input" onchange="filtrarMensajes()">
+                            <option value="-1" data-row="-1" data-col="-1" data-id="TODOS">
+                                @L["Buf_SelectAll"]
+                            </option>
+
+                            @{
+                                HeaderNode? selectorHeader = rowHeaders;
+                            }
+
+                            @while (selectorHeader != null)
+                            {
+                                MatrixNode? node = selectorHeader.Access;
+
+                                while (node != null)
+                                {
+                                    if (node.NodeType == "SATELLITE")
+                                    {
+                                        <option value="@node.Row"
+                                                data-row="@node.Row"
+                                                data-col="@node.Col"
+                                                data-id="@node.Id">
+                                            @node.Name (@node.Id)
+                                        </option>
+                                    }
+
+                                    node = node.Right;
+                                }
+
+                                selectorHeader = selectorHeader.Next;
+                            }
+                        </select>
+                    </div>
+
+                    @if (ViewBag.DequeuedHex != null)
+                    {
+                        <div class="alert alert-info orbit-alert">
+                            <i class="bi bi-box-arrow-right me-2"></i>@L["Buf_Dispatched"]
+                            <strong>@ViewBag.DequeuedHex</strong>
+                            |
+                            @L["Buf_Priority"] @ViewBag.DequeuedPriority
+                            |
+                            @L["Buf_Destination"] @ViewBag.DequeuedDestIp
+                        </div>
+                    }
+
+                    <div class="table-responsive orbit-table-wrapper">
+                        <table class="table table-hover align-middle mb-0 orbit-table">
+                            <thead>
+                                <tr>
+                                    <th>@L["Buf_ColBuffer"]</th>
+                                    <th>@L["Buf_ColPriority"]</th>
+                                    <th>@L["Buf_ColCode"]</th>
+                                    <th>@L["Buf_ColOrigin"]</th>
+                                    <th>@L["Buf_ColIp"]</th>
+                                    <th>@L["Buf_ColContent"]</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (!hasMessages)
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            <i class="bi bi-inbox me-2"></i>
+                                            @L["Buf_NoMessages"]
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    AbbNode[] allMessages = new AbbNode[totalMsgs];
+                                    string[] ownerIds = new string[totalMsgs];
+                                    int index = 0;
+
+                                    HeaderNode? tableHeader = rowHeaders;
+
+                                    while (tableHeader != null)
+                                    {
+                                        MatrixNode? node = tableHeader.Access;
+
+                                        while (node != null)
+                                        {
+                                            if (node.NodeType == "SATELLITE")
+                                            {
+                                                AbbNode[] messages = node.Buffer.GetAllInOrder();
+
+                                                foreach (AbbNode msg in messages)
+                                                {
+                                                    allMessages[index] = msg;
+                                                    ownerIds[index] = node.Id;
+                                                    index++;
+                                                }
+                                            }
+
+                                            node = node.Right;
+                                        }
+
+                                        tableHeader = tableHeader.Next;
+                                    }
+
+                                    for (int i = 0; i < index - 1; i++)
+                                    {
+                                        for (int j = 0; j < index - i - 1; j++)
+                                        {
+                                            if (allMessages[j].Priority < allMessages[j + 1].Priority)
+                                            {
+                                                AbbNode tempMsg = allMessages[j];
+                                                allMessages[j] = allMessages[j + 1];
+                                                allMessages[j + 1] = tempMsg;
+
+                                                string tempId = ownerIds[j];
+                                                ownerIds[j] = ownerIds[j + 1];
+                                                ownerIds[j + 1] = tempId;
+                                            }
+                                        }
+                                    }
+
+                                    for (int i = 0; i < index; i++)
+                                    {
+                                        AbbNode msg = allMessages[i];
+                                        string ownerId = ownerIds[i];
+
+                                        string rowClass = msg.Priority switch
+                                        {
+                                            5 => "orbit-row-p5",
+                                            4 => "orbit-row-p4",
+                                            3 => "orbit-row-p3",
+                                            2 => "orbit-row-p2",
+                                            _ => "orbit-row-p1"
+                                        };
+
+                                        string badgeClass = msg.Priority switch
+                                        {
+                                            5 => "orbit-priority-p5",
+                                            4 => "orbit-priority-p4",
+                                            3 => "orbit-priority-p3",
+                                            2 => "orbit-priority-p2",
+                                            _ => "orbit-priority-p1"
+                                        };
+
+                                        <tr class="@rowClass" data-buffer-id="@ownerId">
+                                            <td class="fw-semibold">@ownerId</td>
+                                            <td>
+                                                <span class="orbit-priority @badgeClass">
+                                                    @msg.Priority
+                                                </span>
+                                            </td>
+                                            <td class="fw-semibold">@msg.HexCode</td>
+                                            <td>@msg.EmisorId</td>
+                                            <td>@msg.DestIp</td>
+                                            <td>@msg.Content</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const selectEl = document.getElementById("nodeSelect");
+    const ticksInvalidMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Buf_TicksInvalid"].Value));
+    const ticksLoadingMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Buf_TicksLoading"].Value));
+    const ticksErrorMessage = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Buf_TicksError"].Value));
+
+    function filtrarMensajes() {
+        const selected = selectEl.options[selectEl.selectedIndex];
+
+        if (!selected) {
+            return;
+        }
+
+        const row = selected.getAttribute("data-row");
+        const col = selected.getAttribute("data-col");
+        const selectedId = selected.getAttribute("data-id");
+
+        if (row !== "-1" && col !== "-1") {
+            document.getElementById("dequeueRow").value = row;
+            document.getElementById("dequeueCol").value = col;
+        }
+
+        const rows = document.querySelectorAll("tbody tr[data-buffer-id]");
+
+        rows.forEach(function (rowElement) {
+            if (selectedId === "TODOS" || rowElement.getAttribute("data-buffer-id") === selectedId) {
+                rowElement.style.display = "";
+            } else {
+                rowElement.style.display = "none";
+            }
+        });
+    }
+
+    function initializeNodeSelection() {
+        if (!selectEl || selectEl.options.length === 0) {
+            return;
+        }
+
+        selectEl.selectedIndex = 0;
+
+        if (selectEl.options.length > 1) {
+            const firstRealOption = selectEl.options[1];
+            document.getElementById("dequeueRow").value = firstRealOption.getAttribute("data-row");
+            document.getElementById("dequeueCol").value = firstRealOption.getAttribute("data-col");
+        }
+
+        filtrarMensajes();
+    }
+
+    function mostrarResultado(tipo, mensaje) {
+        const resultBox = document.getElementById("simulationResult");
+        resultBox.classList.remove("d-none");
+        resultBox.className = "mt-3 orbit-result";
+
+        if (tipo === "success") {
+            resultBox.classList.add("bg-success", "bg-opacity-25", "text-success-emphasis");
+        } else if (tipo === "loading") {
+            resultBox.classList.add("bg-info", "bg-opacity-25", "text-info-emphasis");
+        } else {
+            resultBox.classList.add("bg-danger", "bg-opacity-25", "text-danger-emphasis");
+        }
+
+        resultBox.textContent = mensaje;
+    }
+
+    async function avanzarSimulacion() {
+        const ticks = parseInt(document.getElementById("ticksInput").value || "1");
+
+        if (Number.isNaN(ticks) || ticks <= 0) {
+            mostrarResultado("error", ticksInvalidMessage);
+            return;
+        }
+
+        mostrarResultado("loading", ticksLoadingMessage);
+
+        try {
+            const response = await fetch("/api/v1/space/simulation/step", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ ticks: ticks })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                mostrarResultado("success", JSON.stringify(data, null, 2));
+
+                setTimeout(function () {
+                    location.reload();
+                }, 1200);
+            } else {
+                mostrarResultado("error", JSON.stringify(data, null, 2));
+            }
+        } catch (error) {
+            mostrarResultado("error", ticksErrorMessage + error);
+        }
+    }
+
+    initializeNodeSelection();
+</script>

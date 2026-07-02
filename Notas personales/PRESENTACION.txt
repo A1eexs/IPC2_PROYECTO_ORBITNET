@@ -1,0 +1,178 @@
+La matriz ortogonal es una estructura enlazada mediante punteros.
+A diferencia de una matriz tradicional, solo crea memoria para las posiciones que realmente contienen datos. Para acceder a los nodos utiliza cabeceras y punteros, lo que permite recorrer únicamente los elementos existentes sin pasar por posiciones vacías.
+
+Puntero -----------------------------------------------------------------------------------------------------
+	Son referencias a objetos, nuestro proyecto es una referencia que permite que un nodo conozca directamente a otro nodo. En la matriz, cada MatrixNode puede apuntar hacia arriba, abajo, izquierda y derecha.
+
+Lo usamos al insertar y eliminar un satelite, este se conecta con los vecinos de forma vertical/horizontal
+
+--------- orthoganl matrix - delete (Eliminacion y reconexion de punteros horizontal) ------------------------
+
+En la eliminación hacemos una reconexión de punteros o reencadenamiento de nodos. Los vecinos del nodo eliminado se conectan entre sí y luego el nodo eliminado queda con sus referencias en null.
+
+El puntero izquierda de |eliminar| su derecha = |elimar| derecha
+Es decir, el nodo de la izquierda "se salta" al nodo eliminado, Así ambos vecinos quedan conectados entre sí y el nodo eliminado queda fuera de la cadena.
+Si no pasa a SearchHeader - Lo que hace es buscar la cabecera de esa fila, ya que su izquierda da null
+
+Lo mismo para la reconexion de derecha
+
+Finalmente corta referencia del elimina - De esa forma el nodo queda completamente desconectado de la matriz.
+
+"No recorro toda la matriz para volver a construirla; únicamente actualizo las referencias de los vecinos inmediatos del nodo eliminado, por eso la estructura permanece consistente."
+
+---------------------------------------- Insertar (horizontal) -----------------------------------------------
+Reviso si la fila está vacía.
+Si Access es null, la cabecera apunta al nuevo nodo.
+Si la fila ya tiene nodos, empiezo desde el primero: current = rowHeader.Access;
+Si el nuevo nodo tiene una columna menor que el primero, se inserta al inicio:
+current es el nodo donde estoy parado mientras recorro la fila.
+Avanzo con : current = current.Right | hasta encontrar dónde debe ir el nuevo nodo según su columna.
+Cuando encuentro el lugar, conecto el nuevo nodo:
+Luego hago que los vecinos apunten al nuevo nodo:
+
+Idea clave: inserto el nuevo nodo entre current y current.Right, sin reconstruir toda la matriz.
+
+Cabecera -------------------------------------------------------------------------------------------------------
+	Representa una fila o columna que sí contiene datos.
+	Su Access siempre apunta al primer nodo existente de esa fila o columna.
+	Gracias a Access, entramos directamente al primer nodo y no recorremos posiciones vacías como en una 
+
+---------------------------------- Structures/OrthogonalMatrix/HeaderNode.cs -----------------------------------
+
+1. Usuario carga XML ------------------------------------------------------------------------------------------
+                │
+                ▼
+2. XmlIngestionService
+   • Lee el XML
+   • Valida
+   • Crea objetos
+   • Inserta en AVL
+   • Inserta en Matriz
+                │
+                ▼
+3. OrbitNetMemoryStore (Ram del sistema)
+   Guarda el AVL y la Matriz en memoria 
+                │
+                ▼
+4. MatrixGraphvizService
+Recorre la matriz y genera el código DOT utilizando un StringBuilder; al finalizar, ToString() devuelve el DOT completo como un string.
+
+StringBuilder construye el DOT línea por línea con AppendLine(). Es más eficiente que usar string. Al final, ToString() devuelve el DOT completo para que GraphvizCompilador lo convierta a SVG.
+                │
+                ▼
+5. GraphvizCompilador (Siempre devuelve svg hasta errores)
+   Convierte DOT → SVG usando Graphviz
+                │
+                ▼
+6. MatrixController
+	 guarda el SVG en ViewBag o modelo, y la vista lo imprime con: @Html.Raw(...)
+                │
+                ▼
+7. Usuario visualiza la matriz
+
+¿Qué es DOT? ..................................................................................................
+Es un texto con instrucciones para describir un grafo: nodos, flechas, colores, formas y posiciones. Graphviz lee ese texto y genera el SVG.
+
+¿Graphviz guarda imágenes?
+No. En el proyecto se trabaja en memoria: se genera el DOT como string, se manda a dot.exe y se recibe el SVG como texto.
+
+-------------- ¿Por qué guardar la información en varias estructuras? -----------------------------------------
+
+Porque cada estructura resuelve un problema diferente. No se duplica por necesidad, sino porque cada una tiene un propósito específico.
+	AVL: búsqueda y administración eficiente de satélites por ID.
+	Matriz Ortogonal: representa la ubicación física de satélites y antenas y sus conexiones.
+	Buffer: almacena los mensajes pendientes de cada satélite según su prioridad.
+
+¿Por qué no guardar todo solo en la matriz?
+Porque la matriz está diseñada para organizar los nodos por su posición (fila y columna), no para realizar búsquedas rápidas por ID ni para administrar mensajes. Cada estructura está especializada en una tarea distinta, por eso el MemoryStore las mantiene juntas y sincronizadas.
+
+-----------------------------------------------------------------------------------------------------------
+REPORTES
+	Los tres reportes generan primero un código DOT mediante su respectivo servicio. Después, todos utilizan GraphvizCompilador, que convierte ese DOT en un SVG para mostrarlo en la vista. La diferencia entre ellos no está en el compilador, sino en el servicio que construye el DOT.
+
+Reporte 1 (Estado físico de la memoria)
+El Reporte 1 muestra el estado actual de la matriz ortogonal almacenada en memoria. No modifica ni crea otra estructura; únicamente representa gráficamente la matriz existente.
+
+Se dibuja en Services/MatrixGraphvizService.cs y es el mismo proceso que al generar la matriz. 
+
+-----------------------------------------------------------------------------------------------------------
+Reporte 2 (ruta de retransmisión) Services/SimulationEngine.cs
+El Reporte 2 muestra el recorrido del último paquete procesado. Reutiliza la matriz como representación de la red y pinta en verde la ruta desde el satélite emisor hasta la antena destino.
+
+           ------------------------------ Cómo se genera la ruta: ------------------------------------
+La simulación busca un satélite con mensajes pendientes.
+Saca el mensaje del buffer con Dequeue().
+Busca la antena destino por IP.
+Guarda la información del recorrido en memoryStore.LastRelayTrace.
+
+Se dibuja en Services/RelayRouteGraphvizService.cs
+
+Ese servicio lee LastRelayTrace, recorre la matriz y genera el DOT para pintar en verde los nodos de la ruta. Luego Graphviz convierte ese DOT a SVG para mostrarlo en la vista.
+
+-----------------------------------------------------------------------------------------------------------
+Reporte 3 (estado del buffer satelital)
+El Reporte 3 muestra el estado de los buffers de todos los satélites activos. Reutiliza la matriz para encontrar los satélites y, por cada uno, consulta su buffer para mostrar ocupación, capacidad y mensajes pendientes por prioridad.
+
+Cómo se genera:
+Recorre la matriz y obtiene solo los nodos tipo satélite.
+Consulta el buffer interno de cada satélite.
+Usa arreglos para ordenar/mostrar los mensajes por prioridad.
+Calcula la ocupación del buffer.
+Genera cards en DOT con tablas HTML de Graphviz.
+
+
+Se dibuja en Services/UnifiedBufferStatusGraphvizService.cs
+
+Ese servicio recorre la matriz, lee los buffers de los satélites y genera el DOT con las cards. Luego GraphvizCompilador convierte ese DOT a SVG para mostrarlo en la vista.
+
+Arreglos
+Usamos arreglos en el Buffer. GetAllInOrder() convierte el ABB en un AbbNode[] ordenado por prioridad y el Reporte 3 recorre ese arreglo para mostrar los mensajes, sin utilizar List.
+
+------------------------------------------------------------------
+
+
+DETALES VISUALES
+Sí. Toda la parte visual (colores, flechas, tamaños, formas y estilos) se configura en el GraphvizService correspondiente, ya que ahí es donde se construye el código DOT antes de que GraphvizCompilador lo convierta a SVG.
+
+Color de nodos
+	fillcolor="lightgreen"
+Color del borde
+	color="blue"
+Color de las flechas
+	edge [color="red"]
+Grosor de la flecha
+	penwidth=3
+Tipo de flecha
+	arrowhead=vee
+	arrowhead=normal
+	arrowhead=diamond
+	arrowhead=none
+Forma del nodo
+	shape=box
+	shape=ellipse
+	shape=record
+Dirección del grafo
+	rankdir=LR
+	rankdir=TB
+Espaciado
+	nodesep=0.4
+	ranksep=0.6
+RUTA COLOR
+	GenerateMatrixNodes
+	GenerateNodeConnections
+
+Capas logicas
+	La aplicación está organizada por capas: los Controllers coordinan, los Services implementan la lógica, las Structures contienen los TDAs, los Models representan los datos y las Views muestran la información.
+
+Desacoplamiento
+
+Cada componente está desacoplado porque cumple una responsabilidad específica y se comunica mediante métodos, evitando mezclar lógica de negocio, visualización y almacenamiento.
+	MatrixController no genera DOT.
+	MatrixGraphvizService no modifica la matriz.
+	GraphvizCompilador no sabe qué es una matriz.
+	XmlIngestionService solo procesa el XML.
+
+Herencia
+	La herencia que sí usan es la del framework ASP.NET:
+	public class MatrixController : Controller (todas heredan de controller)
+

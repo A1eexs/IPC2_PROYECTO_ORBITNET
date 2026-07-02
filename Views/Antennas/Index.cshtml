@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = L["Ant_Title"].Value;
+    bool hasData = !string.IsNullOrWhiteSpace(ViewBag.AntennaRows as string);
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="card shadow border-0 rounded-4 orbit-view-frame">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-broadcast-pin me-2"></i>
+                        @L["Ant_CardTitle"]
+                    </h2>
+                    <p class="orbit-view-lead mb-0">
+                        @L["Ant_Subtitle"]
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <span class="orbit-view-badge">
+                        <i class="bi bi-geo-alt"></i>
+                        @L["Ant_HeaderChip"]
+                    </span>
+                </div>
+            </div>
+
+            @if (!hasData)
+            {
+                <div class="orbit-empty-state mb-4">
+                    <div class="d-flex align-items-start gap-3">
+                        <i class="bi bi-info-circle fs-4 text-info"></i>
+                        <div>
+                            <div class="fw-semibold">@L["Ant_NoData"]</div>
+                            <a asp-controller="Home" asp-action="Index" class="alert-link">
+                                @L["Nav_LoadXml"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="orbit-view-panel">
+                <div class="orbit-view-panel-head">
+                    <div class="orbit-view-panel-copy">
+                        <div class="orbit-view-panel-icon">
+                            <i class="bi bi-router"></i>
+                        </div>
+                        <div class="orbit-view-panel-text">
+                            <h3 class="h5 fw-bold">@L["Ant_TableTitle"]</h3>
+                            <p>@L["Ant_TableDesc"]</p>
+                        </div>
+                    </div>
+
+                    <span class="orbit-view-chip">
+                        <i class="bi bi-grid"></i>
+                        @L["Nav_Matrix"]
+                    </span>
+                </div>
+
+                <div class="orbit-view-panel-body">
+                    <div class="orbit-data-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle orbit-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>@L["Ant_ColId"]</th>
+                                        <th>@L["Ant_ColName"]</th>
+                                        <th>@L["Ant_ColIp"]</th>
+                                        <th>@L["Ant_ColRow"]</th>
+                                        <th>@L["Ant_ColCol"]</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @if (!hasData)
+                                    {
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                @L["Ant_NoDataRow"]
+                                            </td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        @Html.Raw(ViewBag.AntennaRows)
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

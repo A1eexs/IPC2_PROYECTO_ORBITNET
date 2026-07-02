@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = L["Sat_Title"].Value;
+    bool hasData = !string.IsNullOrWhiteSpace(ViewBag.SatelliteRows as string);
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="card shadow border-0 rounded-4 orbit-view-frame">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-globe-americas me-2"></i>
+                        @L["Sat_CardTitle"]
+                    </h2>
+                    <p class="orbit-view-lead mb-0">
+                        @L["Sat_Subtitle"]
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <span class="orbit-view-badge">
+                        <i class="bi bi-stars"></i>
+                        @L["Sat_HeaderChip"]
+                    </span>
+                </div>
+            </div>
+
+            @if (!hasData)
+            {
+                <div class="orbit-empty-state mb-4">
+                    <div class="d-flex align-items-start gap-3">
+                        <i class="bi bi-info-circle fs-4 text-info"></i>
+                        <div>
+                            <div class="fw-semibold">@L["Sat_NoData"]</div>
+                            <a asp-controller="Home" asp-action="Index" class="alert-link">
+                                @L["Matrix_PendingLink"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="orbit-view-panel">
+                <div class="orbit-view-panel-head">
+                    <div class="orbit-view-panel-copy">
+                        <div class="orbit-view-panel-icon">
+                            <i class="bi bi-table"></i>
+                        </div>
+                        <div class="orbit-view-panel-text">
+                            <h3 class="h5 fw-bold">@L["Sat_TableTitle"]</h3>
+                            <p>@L["Sat_TableDesc"]</p>
+                        </div>
+                    </div>
+
+                    <span class="orbit-view-chip">
+                        <i class="bi bi-database"></i>
+                        AVL
+                    </span>
+                </div>
+
+                <div class="orbit-view-panel-body">
+                    <div class="orbit-data-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle orbit-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>@L["Sat_ColId"]</th>
+                                        <th>@L["Sat_ColName"]</th>
+                                        <th>@L["Sat_ColType"]</th>
+                                        <th>@L["Sat_ColIp"]</th>
+                                        <th>@L["Sat_ColFreq"]</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @if (!hasData)
+                                    {
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                @L["Sat_NoData"]
+                                            </td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        @Html.Raw(ViewBag.SatelliteRows)
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
